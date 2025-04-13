@@ -51,6 +51,10 @@ Usage Focus | Event streaming, data pipelines, analytics, microservices | Enterp
 Which message goes to which partition is controlled by zookeeper (not by the producer).  
 Replication factor - how many copies we need  
 
+# Create topic in the code (may need governance around this)  
+New configuration bean  
+Using spring's NewTopic class configured as a @Bean  
+
 # Steps to start Kafka 
 Start zookeeper  
 Start producer  
@@ -60,3 +64,10 @@ Open the Explorer
 Offset is sequence number in the order message arrives at the queue  
 
 # Docker 
+
+# Consumer
+It is more efficient to assign a dedicated consumer per partition instead of a single consumer linked to multiple partitions.  Consumer rebalancing - it one consumer gets offline, another unassigned consumer takes it's place.  
+
+# Explorer 
+Lag (for consumer) - indicates if there is message on the topic that is yet to be consumed by the consumer. Ideally lag should be zero.  
+However, if the publisher is publishing messages and only some of them have been consumed by the consumer and suddenly the consumer instance crashes. Then there will be lag. Also, if the consumer instance comes back online, then those unconsumed messages will not be consumed (guaranteed delivery mechanism of Kafka).  
