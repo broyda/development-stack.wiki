@@ -1,0 +1,4 @@
+# Functional programming
+The reason why (a, b) -> dosomething works is because the template class has only one method, so even the return keyword is not required if it is a single line response. Compact code.  
+Lambdas can be used in cases of those interfaces with one unimplemented method  
+Filter is a **lazy operation** meaning it is not executed until a **terminal operator** such as forEach is not executed.  
