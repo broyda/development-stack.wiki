@@ -70,4 +70,4 @@ It is more efficient to assign a dedicated consumer per partition instead of a s
 
 # Explorer 
 Lag (for consumer) - indicates if there is message on the topic that is yet to be consumed by the consumer. Ideally lag should be zero.  
-However, if the publisher is publishing messages and only some of them have been consumed by the consumer and suddenly the consumer instance crashes. Then there will be lag. Also, if the consumer instance comes back online, then those unconsumed messages will not be consumed (guaranteed delivery mechanism of Kafka).  
+However, if the publisher is publishing messages and only some of them have been consumed by the consumer and suddenly the consumer instance crashes. Then there will be lag. Also, if the consumer instance comes back online, then those unconsumed messages will be consumed (guaranteed delivery mechanism of Kafka).  
