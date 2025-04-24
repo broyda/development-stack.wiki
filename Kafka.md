@@ -1,5 +1,6 @@
 # Motivation  
-Decoupling: They help decouple systems — the sender doesn’t need to know about the receiver.  
+Decoupling: They help decouple systems — the sender doesn’t need to know about the receiver.  Isn't database sufficient? It's a separate use case. consider a food delivery app. The order has been picked up by a delivery partner, so we need the GPS coordinates streamed to show live updates. However, when the food has been delivered, the consumer may just save the begin and end timings to a database for audit purposes (and need not save the entire lit of GPS coordinates between the restaurant and home addresses.
+
 <html>
 <body>
 <!--StartFragment--><p data-start="0" data-end="171" class="">Kafka and JMS (Java Message Service) are similar <strong data-start="66" data-end="80">in concept</strong>, but quite different in <strong data-start="105" data-end="133">implementation and usage</strong>. Here's a quick breakdown to clarify:</p>
