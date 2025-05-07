@@ -1,0 +1,12 @@
+1. SOLID principles - Revise
+1. What is Spring context?  
+2. ApplicationContext.getBean("beanClassNameinLowerCase"). We do not instantiate a new class manually. 
+4. Types of dependency injections:  
+   1. Class properties  (least preferred)  
+   2. Setters  (used to be preferred before)  
+   3. Constructors (most preferred)  
+5. Concept of IoC (Inversion of Control)  
+   Dependencies injected by runtime. Allows Spring framework to compose the application by controlling which dependency is injected. Ex: H2 database or MySQL database  
+6. DI and IoC are not one and the same and are often confused.  DI refers to composition of classes.  
+7. Annotations such as @Component, @Service, @Controller are various ways to segregate the functionalities. For Spring, internally they are the same and just means they are managed components.  
+8. @Autowired is required for setter injection. @Autowired is optional for constructor injection because in the absence of any other mechanism of instantiation (apart from a constructor, well constructor is the only way to instantiate).   
