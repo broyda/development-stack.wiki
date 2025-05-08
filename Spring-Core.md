@@ -10,3 +10,6 @@
 6. DI and IoC are not one and the same and are often confused.  DI refers to composition of classes.  
 7. Annotations such as @Component, @Service, @Controller are various ways to segregate the functionalities. For Spring, internally they are the same and just means they are managed components.  
 8. @Autowired is required for setter injection. @Autowired is optional for constructor injection because in the absence of any other mechanism of instantiation (apart from a constructor, well constructor is the only way to instantiate).   
+9. Constuctor injection needs a qualifier like (@Qualifier("constructorGreetingService") GreetingService greetingService) even when not using @autowired.  
+10. If there are multiple beans implementing an interface, we can designate one bean as @Primary and that would take precedence overall. So no need to add qualifier in the constructor style injection.  
+## 11. @Profile
