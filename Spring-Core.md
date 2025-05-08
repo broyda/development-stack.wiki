@@ -13,3 +13,4 @@
 9. Constuctor injection needs a qualifier like (@Qualifier("constructorGreetingService") GreetingService greetingService) even when not using @autowired.  
 10. If there are multiple beans implementing an interface, we can designate one bean as @Primary and that would take precedence overall. So no need to add qualifier in the constructor style injection.  
 ## 11. @Profile
+Annotate on the bean with the profile name and make an entry in application.properties  
