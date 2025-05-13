@@ -14,3 +14,11 @@
 10. If there are multiple beans implementing an interface, we can designate one bean as @Primary and that would take precedence overall. So no need to add qualifier in the constructor style injection.  
 ## 11. @Profile
 Annotate on the bean with the profile name and make an entry in application.properties  
+
+## Stereotypes
+Top Level @Component  
+@Controller (Spring MVC Controller), @Repository, @Service (one good design is for service to not have any state)   
+@RestController  (extends Controller and adds @ResponseBody)  
+
+## @Configuration refactoring  
+@Bean for getInterface method (name of the bean is by default, the method name, however, that can be overridden by using the name attribute. That may be necessary if we need to return the same bean name for different classes).
