@@ -24,3 +24,12 @@ Top Level @Component
 @Bean for getInterface method (name of the bean is by default, the method name, however, that can be overridden by using the name attribute. That may be necessary if we need to return the same bean name for different classes).
 
 ## @ComponentScan(basePackage="a.b.c")
+
+## XML configuration
+spring-config.xml and use @Importresourse(path="")  
+
+## Spring bean scopes
+Singleton  - only one instance created and reused  (is the default scope used 99% of the times. Use @Scope(ConfigurationBeanFactory.SingletonBean annotation)  
+Prototype  - every new invocation creates a brand new bean  
+Request  (web only)  
+Session  (web only)  
