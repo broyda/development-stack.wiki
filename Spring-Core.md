@@ -22,3 +22,5 @@ Top Level @Component
 
 ## @Configuration refactoring  
 @Bean for getInterface method (name of the bean is by default, the method name, however, that can be overridden by using the name attribute. That may be necessary if we need to return the same bean name for different classes).
+
+## @ComponentScan(basePackage="a.b.c")
