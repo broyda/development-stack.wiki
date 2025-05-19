@@ -25,3 +25,5 @@ Path parameters - /users/{id}/todos/{name}
 ```java
 return ResponseEntity.created(location).build()
 ```
+Error page - configure an exception. If object is null return an exception instead.  
+On local, the spring-dev-tools dependency shows the stack trace on the error screen. spring-dev-tools is disabled in production so we don't get a whitelabe stack trace page in prod.  
