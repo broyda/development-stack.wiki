@@ -27,3 +27,8 @@ return ResponseEntity.created(location).build()
 ```
 Error page - configure an exception. If object is null return an exception instead.  
 On local, the spring-dev-tools dependency shows the stack trace on the error screen. spring-dev-tools is disabled in production so we don't get a whitelabe stack trace page in prod.  
+
+3. Error handling  
+Build your own custom exception handler that extends ResponseEntityExceptionHandler.  
+Create method annotated by @ExceptionHandler(Exception.class), create own ErrorDetails object, customize http status code per exception, add a generic exception handler that handles all Exceptions and specific exception handlers that handles user defined exceptions.  
+Need to annotate the response handler class using @RestControllerAdvice (In general advices extends Spring's Components and binds themselves and are shared with all controllers).  
