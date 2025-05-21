@@ -53,3 +53,12 @@ Need to annotate the response handler class using @RestControllerAdvice (In gene
 		return entityModel;
 	}
 ```
+10. How to ignore certian fields from being sent back in the response (say, a pwd field)?  
+Static filtering - same fields ignored for ALL apis  
+Add @JSONIgnoreProperties() at class level  
+or @JSONIgnore at field level  
+Dynamic filtering - different fields filtered for different apis  
+@JSONFilter to class  
+The return type is ```MappingJacksonValue```
+
+11. Spring actuator is like a dashboard which shows bean mappings, dependencies, cache, JVM properties, how many hits to urls etc.    
