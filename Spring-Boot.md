@@ -32,3 +32,24 @@ On local, the spring-dev-tools dependency shows the stack trace on the error scr
 Build your own custom exception handler that extends ResponseEntityExceptionHandler.  
 Create method annotated by @ExceptionHandler(Exception.class), create own ErrorDetails object, customize http status code per exception, add a generic exception handler that handles all Exceptions and specific exception handlers that handles user defined exceptions.  
 Need to annotate the response handler class using @RestControllerAdvice (In general advices extends Spring's Components and binds themselves and are shared with all controllers).  
+
+4. To include validations, include spring-validations-starter jar in the pom file. Then annotate the beans with validations (Past, NotNull with custom message)  
+
+5. Swagger (2011) -> OpenAPI (2016) [springdoc-openapi]  
+6. Content Negotiation - for xml response, add fasterxml jackson jar as a dependency and add Header: Accept:application/xml (or json) to receive xml or json response  
+7. Internationalization need Accept-language=fr header to be set. Refer HelloWorldController  
+8. API versioning - several approaches with their own pros and cons. Different companies uses different versioning approaches  
+9. HATEOS  (Implementation approach (standard) HAL (JSON Hypertext application language) with Spring HATEOS (generates HAL responses with hyperlinks to resources)  
+```java
+@GetMapping("/users/{id}")
+	public EntityModel<User> retrieveUser(@PathVariable int id) {
+		User user = service.findOne(id);
+			
+		EntityModel<User> entityModel = EntityModel.of(user);
+		
+		WebMvcLinkBuilder link =  linkTo(methodOn(this.getClass()).retrieveAllUsers());
+		entityModel.add(link.withRel("all-users"));
+		
+		return entityModel;
+	}
+```
