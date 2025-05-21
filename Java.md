@@ -8,3 +8,11 @@ Filter is a **lazy operation** meaning it is not executed until a **terminal ope
 ```java
 users.removeIf(predicate)
 ```
+# Optional
+```java
+Optional<User> optional = ...
+// Now to retrieve back the User instance, we just do
+User user = optional.get()
+
+
+```
