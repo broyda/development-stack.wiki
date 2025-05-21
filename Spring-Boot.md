@@ -55,6 +55,7 @@ Need to annotate the response handler class using @RestControllerAdvice (In gene
 ```
 10. How to ignore certian fields from being sent back in the response (say, a pwd field)?  
 Static filtering - same fields ignored for ALL apis  
+If we want to override a field name (name as in the java class versus what shows up as a response to the REST apis), add annotation @JSONProperty("test_name") to the field.  
 Add @JSONIgnoreProperties() at class level  
 or @JSONIgnore at field level  
 Dynamic filtering - different fields filtered for different apis  
@@ -62,3 +63,8 @@ Dynamic filtering - different fields filtered for different apis
 The return type is ```MappingJacksonValue```
 
 11. Spring actuator is like a dashboard which shows bean mappings, dependencies, cache, JVM properties, how many hits to urls etc.    
+
+12. localhost:8080/h2-console  to access H2 database  
+
+13. Spring JPA summary
+UserRepository extends JPARepository
