@@ -68,3 +68,6 @@ The return type is ```MappingJacksonValue```
 
 13. Spring JPA summary
 UserRepository extends JPARepository
+@ManyToOne(Fetch=lazy)  
+@OneToMany(mappedBy="user")  
+@JsonIgnore  
