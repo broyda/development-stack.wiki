@@ -20,6 +20,7 @@ Anatomy - DispatcherServlet intercepts ALL requests. @ResponseBody and Jackson H
 Spring web starter project ensures all the needed dependencies are set up in order to run the services  
 Path parameters - /users/{id}/todos/{name}  
 @PathVariable String name  
+@Configuration - is a class that defines method level @Beans  
 
 2. Best practice for POST requests is to return a status code as 201 and the url (location) to the newly created user (hateos principle). Don't return the entire user object but return the location of the newly created user.  
 ```java
@@ -71,3 +72,6 @@ UserRepository extends JPARepository
 @ManyToOne(Fetch=lazy)  
 @OneToMany(mappedBy="user")  
 @JsonIgnore  
+
+14. Spring Security  
+Add the started jar in the POM file, that will create a login page for the GETS, need to add authentication headers during testing using POSTMAN. For Post requests, CSRF is enabled by default, need to disable that in our custom SpringSecurityConfiguration(HttpSecurity) method.  
