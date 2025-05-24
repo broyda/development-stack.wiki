@@ -73,5 +73,15 @@ UserRepository extends JPARepository
 @OneToMany(mappedBy="user")  
 @JsonIgnore  
 
+// The below is the column name for this field (_if the column name is different from the java attribute name_)
+@Column(name="currency_from")  
+private String from; 
+
+JPA repository provides several out of the box methods such as findAll(),  in case a custom method is required, provide the method name such as "findBy..." and the underlying JPA provider will implement the method.  
+```java
+public interface CurrencyExchangeRepository extends JpaRepository<CurrencyExchange, Long> {
+	CurrencyExchange findByFromAndTo(String from, String to);
+}
+```
 14. Spring Security  
 Add the started jar in the POM file, that will create a login page for the GETS, need to add authentication headers during testing using POSTMAN. For Post requests, CSRF is enabled by default, need to disable that in our custom SpringSecurityConfiguration(HttpSecurity) method.  
