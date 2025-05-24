@@ -28,3 +28,5 @@ limit-services-dev.properties
 limit-services-qa.properties 
 
 There are two separate dependencies - spring-config server and spring-config client  
+
+If we launch two instances of the same microservices by specifying -DServer.port=8001 in the command line args, then that would override the port specified in the properties file.  
