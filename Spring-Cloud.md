@@ -27,3 +27,4 @@ limit-services.properties
 limit-services-dev.properties  
 limit-services-qa.properties 
 
+There are two separate dependencies - spring-config server and spring-config client  
