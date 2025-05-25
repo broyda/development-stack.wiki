@@ -79,10 +79,10 @@ public class CurrencyConversionServiceApplication {
 
 
 }
-
-
-
-
-
-
 ```
+
+# All services register themselves with a naming server. This helps in loadbalancing and dynamic service discovery.  Eureka (spring boot actuator)  
+@EnableEurekaServer  
+Need to add netflix-eureka-client as a dependency in the other microservices. Add eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka to point to the Eureka server.  
+in the earlier versions of Spring Cloud, ribbon was the load balancer, now it has been replaced by Spring cloud loadbalancer (a dependency from Netflix Eureka).   
+  
