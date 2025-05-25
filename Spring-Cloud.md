@@ -92,5 +92,18 @@ Idea is we hit the gateway first which then routes to the underlying service. Ev
 API gateway itself registers to the Eureka server and can discover other services.  
 To the API gateway we need to append the application name (as can be found from the Eureka console). So an url would look like:
 localhost:8744/currency-conversion/<then the usual url that we would directly hit>  
-In order to simplify the urls, we can use a ApiGatewayConfiguration class that does things like url rewriting (via filter), routing (through .route() etc.  
+In order to simplify the urls, we can use a ApiGatewayConfiguration class that does things like url rewriting (via filters on many different request attributes such as path, hosts etc), routing (through .route() etc.  
+A custom filter can be created by extending Spring's GlobalFilter.  
+
+# Resilience4j (Circuit Breaker Framework - replacement for Hysterix) 
+- Service returns a fallback response if a service is down.  
+- Ckt breaker pattern to reduce load / implement rate limit  
+```java
+@CircuitBreaker(name="", fallbackMethod=someMethod)  
+```
+- Retry request in case of temporary failures.  @Retry (default - 3 times, fallbackMethod=methodname). The fallback method should accept a Throwable (or any custom exception for special handling based on specific exceptions.)  
+- retry configurations (number of times to retry, duration between retries, exponential backoff - per api url) can be made in application.properties  
+- @RateLimiter (10 requests every 2 seconds - configure in properties file)  
+- @Bulkhead (number of concurrent requests)  
+
   
