@@ -84,5 +84,13 @@ public class CurrencyConversionServiceApplication {
 # All services register themselves with a naming server. This helps in loadbalancing and dynamic service discovery.  Eureka (spring boot actuator)  
 @EnableEurekaServer  
 Need to add netflix-eureka-client as a dependency in the other microservices. Add eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka to point to the Eureka server.  
-in the earlier versions of Spring Cloud, ribbon was the load balancer, now it has been replaced by Spring cloud loadbalancer (a dependency from Netflix Eureka).   
+in the earlier versions of Spring Cloud, ribbon was the load balancer, now it has been replaced by Spring cloud loadbalancer (a dependency from Netflix Eureka).  
+
+# API Gateways 
+Zuul was the earlier solution, replaced by Spring Cloud Gateway.  
+Idea is we hit the gateway first which then routes to the underlying service. Even services that calls into another service routes through the api gateway.  The idea is to extract cross cutting functionalities into the common API gateway (think security, logging).  
+API gateway itself registers to the Eureka server and can discover other services.  
+To the API gateway we need to append the application name (as can be found from the Eureka console). So an url would look like:
+localhost:8744/currency-conversion/<then the usual url that we would directly hit>  
+In order to simplify the urls, we can use a ApiGatewayConfiguration class that does things like url rewriting (via filter), routing (through .route() etc.  
   
