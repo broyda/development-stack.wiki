@@ -72,3 +72,9 @@ It is more efficient to assign a dedicated consumer per partition instead of a s
 # Explorer 
 Lag (for consumer) - indicates if there is message on the topic that is yet to be consumed by the consumer. Ideally lag should be zero.  
 However, if the publisher is publishing messages and only some of them have been consumed by the consumer and suddenly the consumer instance crashes. Then there will be lag. Also, if the consumer instance comes back online, then those unconsumed messages will be consumed (guaranteed delivery mechanism of Kafka).  
+
+# Serialization and deserialization
+Need to add serializer for key (a string) and object (a json deserializer) in both producer and consumer.  In yaml file.  
+Also need to register package name for the DTO as a trusted package (specify * if all packages should be trusted) to the yml file on the consumer side.  
+These configurations can be done in yml if they are simple enough. However, if there are some complicated configuration (for example, ssl setup etc.) which cannot be performed on the yml settings, then create ```KafkaProducerConfig``` and ```KafkaConsumerConfig``` (annoted as @Configuration) and configure those on Java.  
+Note: It is possible to publish only to a specific partition within a topic and for the consumer, to read from a specific partition or a set of partitions.  
