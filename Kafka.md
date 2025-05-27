@@ -78,3 +78,7 @@ Need to add serializer for key (a string) and object (a json deserializer) in bo
 Also need to register package name for the DTO as a trusted package (specify * if all packages should be trusted) to the yml file on the consumer side.  
 These configurations can be done in yml if they are simple enough. However, if there are some complicated configuration (for example, ssl setup etc.) which cannot be performed on the yml settings, then create ```KafkaProducerConfig``` and ```KafkaConsumerConfig``` (annoted as @Configuration) and configure those on Java.  
 Note: It is possible to publish only to a specific partition within a topic and for the consumer, to read from a specific partition or a set of partitions.  
+
+# Integration testing  
+Use JUnit Jupiter  
+Use Spring Boot testing infrastructure which has polling mechanism  
