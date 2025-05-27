@@ -82,3 +82,9 @@ Note: It is possible to publish only to a specific partition within a topic and 
 # Integration testing  
 Use JUnit Jupiter  
 Use Spring Boot testing infrastructure which has polling mechanism  
+
+# Retry and DLT (Dd letter topic)
+Annotate the consumer class  
+@RetryableTopic(attempts = "4") <-Default is 3  Exception (if coded in the consumer will be thrown only after all the retries)  
+Can configure backoff (waittime etc.) Can exclude certain Exceptions from being retryable.  
+Then configure a method to be the DLT Handler (annotation @DltHandler
