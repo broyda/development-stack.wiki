@@ -16,3 +16,14 @@ User user = optional.get()
 
 
 ```
+
+# File handling
+try with resources means that Java takes care of releasing resources automatically (no need to add a finally block).  
+```java
+try(FileWriter fw = new FileWriter(fileName)) {
+
+} catch(IOException ex) {
+
+}
+
+```
