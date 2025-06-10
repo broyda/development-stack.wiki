@@ -27,3 +27,6 @@ try(FileWriter fw = new FileWriter(fileName)) {
 }
 
 ```
+
+# Threads
+Can be created by extending the Thread class and implementing the run() method.  
