@@ -30,3 +30,17 @@ try(FileWriter fw = new FileWriter(fileName)) {
 
 # Threads
 Can be created by extending the Thread class and implementing the run() method.  
+Can be created by implementing the Runnable interface using constructor based composition.  (use interface if the class is already extending some other class)  
+Thread methods:  
+1. t1.join() -> pauses the main thread until t1 completes and "joins" back the main() thread  
+2. synchronized keyword  
+3. sleep()  
+```java
+ExecutorService executor = Executors.newFixedThreadPool(6);
+executor.submit();
+executor.shutDown();
+executor.shutDownNow();
+
+```
+
+
