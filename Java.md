@@ -40,7 +40,8 @@ ExecutorService executor = Executors.newFixedThreadPool(6);
 executor.submit();
 executor.shutDown();
 executor.shutDownNow();
-
 ```
+The concept of Futures is similar to that of Promise in Javascript. A class should implement the Callable<return type of the call method> interface and implement the call() method - this call() method contains the potentially long running code. Submit to the executor. Response is a Future<return of call method>. When we call future.get() that halts the main() thread until the response is received from the call method. As soon as it's done, proceed to the next line in the main() method.  
+
 
 
