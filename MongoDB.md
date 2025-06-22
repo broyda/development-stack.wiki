@@ -8,6 +8,10 @@ db.data.drop()
 db.dropDatabase()
 db.data.insertOne({'name' : 'naresh', 'age' : 30})
 
+# Find 
+db.data.find.limit(2)  
+db.data.findOne(name: 'saroj')  
+
 
 
 
