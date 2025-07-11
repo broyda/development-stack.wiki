@@ -1,11 +1,15 @@
 # Microservices design patterns  
 # Saga pattern - can be implemented using choreography or orchestration
 Refer 8:01 for a diagram that avoids REST calls and uses two different Kafka topic to communicate back and forth.  Ex: Order Service and payment service  
-Hexagonal architecture (port and adapter pattern)  
+# Hexagonal architecture (port and adapter pattern)  
 Inputs can vary e.g. REST controller or as a Kafka consumer. Keep the central core business logic technology agonostic (e.g. no spring - you can create a Spring bean out of core java service if you wish using the @Bean method annotation).  
 Keep input and output loosely coupled using ports (e.g. interfaces)  
 1. Input port interfaces (services implement these)
 2. Output port interfaces  (say, ability to switch between MongoDB or a relational DB)  
+
+#CQRS (Command and Query Responsibility segregation) 
+43:20
+
 
 # Transactional Outbox pattern 
 
