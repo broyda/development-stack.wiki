@@ -29,7 +29,15 @@ const Container = ({ children }) => {
 };
 
 ``` 
+# useState()
+```
+let [textInput, setTextInput] = useState("Enter some food");
+```
+The above returns (1) the textvalue and (2) the javascript function to change the text value.  
 
 # Events
 1. Why we use synthetic events (as opposed to native events) in React? Synthetic event wraps around OS level (android, windows, etc) differences.  
 2. (event) which is of type synthetic event is available as a method parameter.  
+
+# Child communicates with the parent  
+Through function passing through props. useState(...) hooks set a value. For example, consider calculator - button click function is set in the parent that uses the state (the calculated value). The onclick function is executed by the child, but the function is defined in the parent, which causes it's state to change - the user is presented with the answer when user presses the "=" key.
