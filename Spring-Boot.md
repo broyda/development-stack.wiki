@@ -1,15 +1,26 @@
+Why isn't a website a webservice? Because html may not be the format all clients will understand.  
+Why jar ismt a possible option? Because clients may be .net or others (not Platform independent). If the jar is changed, it need to be consumed across board.  
+Webservice: Interoperable machine-to-machine interaction over a network  
+Terminologies:  
+1. Request and response  
+2. Service Provider  
+3. Message Exchange Format (MEP)  
+
+
 Characteristics of a web service:  
 1. Interoperable  
 2. Accessible over a network  
 
 Problems with monolithic applications:  
 1. Deployment complexity  - longer release cycle  
-2. Tight coupling  
-3. Scalability limitations  
-4. Technology lock in  
+2. Tight coupling  - changes in one part can effect another
+3. Scalability limitations  - whole app needs to be scaled only when the need is to scale up one specific part of the app
+4. Technology lock in  - Upgrades are difficult. Staggered updates not possible (in comparison to microservices, where I can upgrade one microservices at a time)  
 
 Characteristics  
 1. It's important to define boundaries of a microservice  
+2. Should be dynamically scalable independently  
+3. Small well thought out deployable units  
 
 snapshot versions should not be used. They're still in development by the core team.  
 
