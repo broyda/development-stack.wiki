@@ -56,13 +56,13 @@ Generic exception - cannot create MyException<T> because runtime need precise ex
 ```
 # Consumer, Supplier, Predicate and Functional interface
 
-Consumer - Has input argument, but should not return anything.  
+**Consumer **- Has input argument, but should not return anything.  
 An object is taken as an input and some operation occurs on the object **without returning any result**  
-Predicate - returns a boolean (method test)  In Java 8, filters use predicate  
+**Predicate **- returns a boolean (method test)  In Java 8, filters use predicate  
 ```
 list.stream().filter(t -> t % 2 == 0).forEach(t -> System.out.println("print  Even: " + t));
 ```
-Supplier - No input argument, but should return something. Functional interface get() method. Example: Below uses a supplier if no match is found.  
+**Supplier **- No input argument, but should return something. Functional interface get() method. Example: Below uses a supplier if no match is found.  
 ```
 List<String> list1 = Arrays.asList();
 System.out.println(list1.stream().findAny().orElseGet(() -> "Hi viewers"));
