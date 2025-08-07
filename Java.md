@@ -1,3 +1,60 @@
+# Generics
+Conventions:  
+```
+T: Type
+E: Element (in collections)
+N: Number
+K,V: Key value
+
+Box<T>
+
+T object;
+
+public class GenericContainer<T> implements Container<T>
+
+Bounded type parameters (regardless of whether it extends or implements we need to use the literal 'extends'
+public class Box<T extends Number & Printable & Iterable>
+
+Class may not be of generics type but can still support a constructor which is generic
+class Box2 {
+   public <T extends Number> Box2(T value) {
+
+   }
+// Here the above should be understood as a constructor and not a method.
+
+}
+
+Template for generic method types (this works even when there is no type declared at class level)
+public <T> void printArray(T[] array) {
+        for (T element : array) {
+            System.out.print(element + " ");
+        }
+        System.out.println();
+}
+
+Wildcards (?) at method level can be used only for read only cases. In cases, where, for example, we're adding to a collection we cannot use wildcards
+
+Upper bound versus lowerbound. extends means upperbound and supper means lowerbound
+public static void addNumbers(List<? extendsInteger> list) {
+    list.add(10);
+    list.add(20);
+}
+// Lowerbound (will except Integer and its superclasses, namely Number and Object
+public static void addNumbers(List<? super Integer> list) {
+    list.add(10);
+    list.add(20);
+}
+
+List<? super Integer> li = Arrays.asList(1, new Object());
+li.add(2); // Allowed
+
+List<? extends Integer> li2 = Arrays.asList(1, 2, 5);
+li2.add(2); // Not allowed
+
+Type erasure - basically compiler erase all generics and uses the legacy pre  Java 8 code
+Generic exception - cannot create MyException<T> because runtime need precise exception information and using type erasure, types are removed during compilation.
+```
+
 # Functional programming
 The reason why (a, b) -> dosomething works is because the template class has only one method, so even the return keyword is not required if it is a single line response. Compact code.  
 Lambdas can be used in cases of those interfaces with one unimplemented method  
