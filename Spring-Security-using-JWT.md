@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Great question — let’s break it down in a <strong>clear and beginner-friendly way</strong>, focusing on the <strong>conceptual flow</strong> of JWT (JSON Web Token) validation in <strong>Spring Security</strong>.</p>
+<!--StartFragment--><html><head></head><body>
 <hr>
 <h2>✅ High-Level Flow: Spring Security with JWT</h2>
 <ol>
@@ -180,7 +180,7 @@ RS256 | Asymmetric | Private key | Public key
 </li>
 </ul>
 <hr>
-<p>Let me know if you want to see a diagram or how Spring Security is set up to use this key.</p></body></html><!--EndFragment-->
+</body></html><!--EndFragment-->
 </body>
 </html>
 Here's a simple **diagram** that explains **JWT validation in Spring Security** using a **shared secret key** (`HS256`), and how it works with **multiple clients**.
