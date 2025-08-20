@@ -22,6 +22,12 @@ public Order saveOrder(...) {
      save2(...)
 
 }
+
+@EnableScheduling
+OrderPollerService
+
+At method
+@Schedule(fixedRate = 50000)
 ```
 
 The **Transactional Outbox Pattern** is a critical pattern in **microservices architecture** to ensure **data consistency and reliable communication** between services, especially in **event-driven systems**.
