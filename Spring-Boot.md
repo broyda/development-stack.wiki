@@ -31,9 +31,10 @@ Anatomy - DispatcherServlet intercepts ALL requests. @ResponseBody and Jackson H
 Spring web starter project ensures all the needed dependencies are set up in order to run the services  
 Path parameters - /users/{id}/todos/{name}  
 @PathVariable String name  
+For POST when we send the full json, use @RequestBody User user  
 @Configuration - is a class that defines method level @Beans  
 
-2. Best practice for POST requests is to return a status code as 201 and the url (location) to the newly created user (hateos principle). Don't return the entire user object but return the location of the newly created user.  
+2. Best practice for POST requests is to return a status code as 201 and the url (location) to the newly created user in the response headers(hateos principle). Don't return the entire user object but return the location of the newly created user.  
 ```java
 return ResponseEntity.created(location).build()
 ```
@@ -42,7 +43,8 @@ On local, the spring-dev-tools dependency shows the stack trace on the error scr
 
 3. Error handling  
 Build your own custom exception handler that extends ResponseEntityExceptionHandler.  
-Create method annotated by @ExceptionHandler(Exception.class), create own ErrorDetails object, customize http status code per exception, add a generic exception handler that handles all Exceptions and specific exception handlers that handles user defined exceptions.  
+Create method annotated by @ExceptionHandler(Exception.class), create own ErrorDetails object, customize http status code per exception (@ResponseStatus=404),   
+Add a generic exception handler that handles all Exceptions and specific exception handlers that handles user defined exceptions.  All can be in same file.
 Need to annotate the response handler class using @RestControllerAdvice (In general advices extends Spring's Components and binds themselves and are shared with all controllers).  
 
 4. To include validations, include spring-validations-starter jar in the pom file. Then annotate the beans with validations (Past, NotNull with custom message)  
