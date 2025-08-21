@@ -47,9 +47,9 @@ Create method annotated by @ExceptionHandler(Exception.class), create own ErrorD
 Add a generic exception handler that handles all Exceptions and specific exception handlers that handles user defined exceptions.  All can be in same file.
 Need to annotate the response handler class using @RestControllerAdvice (In general advices extends Spring's Components and binds themselves and are shared with all controllers).  
 
-4. To include validations, include spring-validations-starter jar in the pom file. Then annotate the beans with validations (Past, NotNull with custom message)  
+4. To include validations, include spring-validations-starter jar in the pom file. Then annotate the beans with validations (@Past(message=), @NotNull, @Size with custom message). Add @Valid @RequestBody User annotation
 
-5. Swagger (2011) -> OpenAPI (2016) [springdoc-openapi]  
+5. Swagger (2011) -> OpenAPI (2016) [springdoc-openapi]  Standard, language agnostic. Behind the scenes is json formatted.  
 6. Content Negotiation - for xml response, add fasterxml jackson jar as a dependency and add Header: Accept:application/xml (or json) to receive xml or json response  
 7. Internationalization need Accept-language=fr header to be set. Refer HelloWorldController  
 8. API versioning - several approaches with their own pros and cons. Different companies uses different versioning approaches  
