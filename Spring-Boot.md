@@ -51,7 +51,7 @@ Need to annotate the response handler class using @RestControllerAdvice (In gene
 
 5. Swagger (2011) -> OpenAPI (2016) [springdoc-openapi]  Standard, language agnostic. Behind the scenes is json formatted.  
 6. Content Negotiation - for xml response, add fasterxml jackson jar as a dependency and add Header: Accept:application/xml (or json) to receive xml or json response  
-7. Internationalization need Accept-language=fr header to be set. Refer HelloWorldController  
+7. Internationalization need Accept-language=fr header to be set. Refer HelloWorldController. Retrieve messages from locale specific properties files.
 8. API versioning - several approaches with their own pros and cons. Different companies uses different versioning approaches  
 9. HATEOS  (Implementation approach (standard) HAL (JSON Hypertext application language) with Spring HATEOS (generates HAL responses with hyperlinks to resources)  
 ```java
