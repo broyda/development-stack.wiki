@@ -1,9 +1,11 @@
--Spring Cloud derives environment properties from a configuration server.  
-Bootstrap process (runs before Spring startup)  
+-Spring Cloud derives environment properties from a configuration server.  Resides in git repo. Spring Cloud config server connects to the git repo.
+Bootstrap process (runs before Spring startup). Flow: app ((has a link to git repo in .properties file)) -> Config Server (has a link to git repo in .properties file). Profiles can be changed like dev, qa, prod etc.  
 
 ```java
 @Component
 @ConfigurationProperties("limits-service") // This is the prefix in application properties file
+
+Fetch in code as configuration.getMinimum() where the key-value pair in the properties file is limits-service.minimum=1  
 
 server.port=8888 // Configure port for this microservice
 ```
@@ -15,7 +17,7 @@ server.port=8888 // Configure port for this microservice
 spring.application.name=limits-service
 spring.config.import=optional:configserver:http://localhost:8888   
 spring.profiles.active=dev
-spring.cloud.config.profile=qa // this one is ACTUALLY picked up!  
+spring.cloud.config.profile=qa // this one is ACTUALLY picked up!  The config server version takes preference over the active profile  
 ```
 What the above will do is fetch the properties from **http://localhost:8888/limits-service/default** where:  
 **http://localhost:8888** is the location of configuration server  
@@ -30,6 +32,11 @@ limit-services-qa.properties
 There are two separate dependencies - spring-config server and spring-config client  
 
 If we launch two instances of the same microservices by specifying -DServer.port=8001 in the command line args, then that would override the port specified in the properties file.  
+
+Retrieve server's port in spring 
+```
+environment.getProperty("local.server.port")
+```
 
 # Invoking one microservice from another  
 ```java
