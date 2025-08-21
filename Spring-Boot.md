@@ -82,9 +82,13 @@ The return type is ```MappingJacksonValue```
 12. localhost:8080/h2-console  to access H2 database  
 
 13. Spring JPA summary
+@Entity
+@Id
+@GeneratedValue
 UserRepository extends JPARepository
 @ManyToOne(Fetch=lazy)  
 @OneToMany(mappedBy="user")  
+@ManyToOne(fetchType=eager/lazy)
 @JsonIgnore  
 
 // The below is the column name for this field (_if the column name is different from the java attribute name_)
